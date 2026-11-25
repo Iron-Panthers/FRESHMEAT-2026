@@ -10,21 +10,24 @@ public class PivotvaterPivotConstants {
   public static final PivotvaterConfig PIVOTVATER_CONFIG =
       switch (Constants.getRobotType()) {
         case COMP -> new PivotvaterConfig(
-            CAN.at(0, "Pivotvater"),
-            CAN.at(0, "Pivotvater"),
-            0,
+            CAN.at(17, "Pivotvater Front"),
+            CAN.at(10, "Pivotvater Middle"),
+            CAN.at(12, "Pivotvater Back"),
+            113.5999984741211,
             InvertedValue.CounterClockwise_Positive,
             false);
         case SIM -> new PivotvaterConfig(
-            CAN.at(0, "Pivotvater"),
-            CAN.at(0, "Pivotvater"),
-            0,
+            CAN.at(17, "Pivotvater Front"),
+            CAN.at(10, "Pivotvater Middle"),
+            CAN.at(12, "Pivotvater Back"),
+            113.5999984741211,
             InvertedValue.CounterClockwise_Positive,
             false);
         default -> new PivotvaterConfig(
-            CAN.at(0, "Pivotvater"),
-            CAN.at(0, "Pivotvater"),
-            0,
+            CAN.at(17, "Pivotvater Front"),
+            CAN.at(10, "Pivotvater Middle"),
+            CAN.at(12, "Pivotvater Back"),
+            113.5999984741211,
             InvertedValue.CounterClockwise_Positive,
             false);
       };
@@ -32,17 +35,17 @@ public class PivotvaterPivotConstants {
   // put values
   public static final PIDGains GAINS =
       switch (Constants.getRobotType()) {
-        case COMP -> new PIDGains(0, 0, 0, 0, 0, 0, 0);
-        case SIM -> new PIDGains(0, 0, 0, 0, 0, 0, 0);
-        default -> new PIDGains(0, 0, 0, 0, 0, 0, 0);
+        case COMP -> new PIDGains(6, 0, 0, 0, 12.288, 0, 0.55);
+        case SIM -> new PIDGains(6, 0, 0, 0, 12.288, 0, 0.55);
+        default -> new PIDGains(6, 0, 0, 0, 12.288, 0, 0.55);
       };
 
   // put values
   public static final MotionMagicConfig MOTION_MAGIC_CONFIG =
       switch (Constants.getRobotType()) {
-        case COMP -> new MotionMagicConfig(0, 0);
+        case COMP -> new MotionMagicConfig(1, 0.24414);
         case SIM -> new MotionMagicConfig(0, 0);
-        default -> new MotionMagicConfig(0, 0);
+        default -> new MotionMagicConfig(1, 0.24414);
       };
 
   public static final double PIVOTVATER_HARD_STOP_ROTATIONS = 13.0;
@@ -76,6 +79,7 @@ public class PivotvaterPivotConstants {
   public record PivotvaterConfig(
       int motorID,
       int followerMotorID,
+      int followerMotorID2,
       double reduction,
       InvertedValue motorDirection,
       boolean opposeMotor) {}
