@@ -13,18 +13,21 @@ public class PivotvaterElevatorConstants {
   public static final PivotvaterConfig PIVOTVATER_CONFIG =
       switch (Constants.getRobotType()) {
         case COMP -> new PivotvaterConfig(
-            CAN.at(0, "Pivotvater"),
-            CAN.at(0, "Pivotvater"),
+            CAN.at(0, "Pivotvater Elevator Front"),
+            CAN.at(0, "Pivotvater Elevator Middle"),
+            CAN.at(0, "Pivotvater Elevator Back"),
             0,
             InvertedValue.CounterClockwise_Positive,
             false);
         case SIM -> new PivotvaterConfig(
             CAN.at(0, "Pivotvater"),
             CAN.at(0, "Pivotvater"),
+            CAN.at(0, "Pivotvater"),
             0,
             InvertedValue.CounterClockwise_Positive,
             false);
         default -> new PivotvaterConfig(
+            CAN.at(0, "Pivotvater"),
             CAN.at(0, "Pivotvater"),
             CAN.at(0, "Pivotvater"),
             0,
@@ -79,6 +82,7 @@ public class PivotvaterElevatorConstants {
   public record PivotvaterElevatorConfig(
       int motorID,
       int followerMotorID,
+      int followerMotorID2,
       double reduction,
       InvertedValue motorDirection,
       boolean opposeMotor) {}
