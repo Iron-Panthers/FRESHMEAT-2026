@@ -33,7 +33,6 @@ public abstract class GenericSuperstructure<G extends GenericSuperstructure.Posi
 
   protected final GenericSuperstructureIO superstructureIO;
 
-
   protected Optional<Double> positionTargetManual = Optional.empty();
   protected double manualSupplyCurrentAmps = 0;
 
