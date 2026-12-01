@@ -50,6 +50,11 @@ import frc.robot.subsystems.intake.intake_rollers.IntakeRollers;
 import frc.robot.subsystems.intake.intake_rollers.IntakeRollersIO;
 import frc.robot.subsystems.intake.intake_rollers.IntakeRollersIOSim;
 import frc.robot.subsystems.intake.intake_rollers.IntakeRollersIOTalonFX;
+import frc.robot.subsystems.pivotvater.PivotvaterController;
+import frc.robot.subsystems.pivotvater.pivotvater_elevator.PivotvaterElevator;
+import frc.robot.subsystems.pivotvater.pivotvater_elevator.PivotvaterElevatorIO;
+import frc.robot.subsystems.pivotvater.pivotvater_pivot.PivotvaterPivot;
+import frc.robot.subsystems.pivotvater.pivotvater_pivot.PivotvaterPivotIO;
 import frc.robot.subsystems.rgb.RGB;
 import frc.robot.subsystems.rgb.RGBIO;
 import frc.robot.subsystems.shooter.ShooterController;
@@ -132,6 +137,8 @@ public class RobotContainer {
   private ShooterController shooterController;
   private ShootCommand shootCommand;
   private ShootStatorCommandFactory shootCommandFactory;
+  private PivotvaterController pivotvaterController;
+  private Command pivotvaterTestCommand;
 
   private SwerveDriveSimulation driveSimulation = null;
 
@@ -263,9 +270,21 @@ public class RobotContainer {
             10,
             0.9);
 
+    initPivotvater();
     nameCommands();
     configureAutos();
     configureBindings();
+  }
+
+  private void initPivotvater() {
+    if (Constants.getRobotType() != Constants.RobotType.SIM) {
+      return;
+    }
+    pivotvaterController =
+        new PivotvaterController(
+            new PivotvaterPivot(new PivotvaterPivotIO() {}),
+            new PivotvaterElevator(new PivotvaterElevatorIO() {}));
+    pivotvaterTestCommand = pivotvaterController.testCommand();
   }
 
   public void containerMatchStarting() {
@@ -552,6 +571,10 @@ public class RobotContainer {
             new WaitCommand(5.0))
         .schedule();
 
+    if (pivotvaterTestCommand != null) {
+      CommandScheduler.getInstance().schedule(pivotvaterTestCommand);
+    }
+
     testModeStartTime = edu.wpi.first.wpilibj.Timer.getFPGATimestamp();
     timeOfLastTransition = testModeStartTime;
   }
@@ -590,6 +613,10 @@ public class RobotContainer {
   }
 
   public void testExit() {
+    if (pivotvaterController != null) {
+      pivotvaterTestCommand.cancel();
+      pivotvaterController.setStopped(true);
+    }
     shooterController.setTargetState(ShooterState.IDLE);
     intakeController.setTargetState(IntakeState.IDLE);
     printAndClearStoredData();
