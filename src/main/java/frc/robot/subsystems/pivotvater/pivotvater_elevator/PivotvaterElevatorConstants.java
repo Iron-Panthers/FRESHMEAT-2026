@@ -13,9 +13,9 @@ public class PivotvaterElevatorConstants {
   public static final PivotvaterConfig PIVOTVATER_CONFIG =
       switch (Constants.getRobotType()) {
         case COMP -> new PivotvaterConfig(
-            CAN.at(0, "Pivotvater Elevator Front"),
-            CAN.at(0, "Pivotvater Elevator Middle"),
-            CAN.at(0, "Pivotvater Elevator Back"),
+            CAN.at(0, "Pivotvater Elevator Far"),
+            CAN.at(11, "Pivotvater Elevator Middle"),
+            CAN.at(7, "Pivotvater Elevator Close"),
             0,
             InvertedValue.CounterClockwise_Positive,
             false);
@@ -38,7 +38,7 @@ public class PivotvaterElevatorConstants {
   // put values
   public static final PIDGains GAINS =
       switch (Constants.getRobotType()) {
-        case COMP -> new PIDGains(0, 0, 0, 0, 0, 0, 0);
+        case COMP -> new PIDGains(0, 0, 0, 0, 1.4368000030517578, 0, 0.4189453125);
         case SIM -> new PIDGains(0, 0, 0, 0, 0, 0, 0);
         default -> new PIDGains(0, 0, 0, 0, 0, 0, 0);
       };
@@ -46,7 +46,7 @@ public class PivotvaterElevatorConstants {
   // put values
   public static final MotionMagicConfig MOTION_MAGIC_CONFIG =
       switch (Constants.getRobotType()) {
-        case COMP -> new MotionMagicConfig(0, 0);
+        case COMP -> new MotionMagicConfig(134.5, 15.83789);
         case SIM -> new MotionMagicConfig(0, 0);
         default -> new MotionMagicConfig(0, 0);
       };

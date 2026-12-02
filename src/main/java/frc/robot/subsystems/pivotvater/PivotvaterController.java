@@ -82,7 +82,6 @@ public class PivotvaterController extends SubsystemBase {
     x += (xAxis/(PivotvaterElevatorConstants.BASE_HEIGHT + PivotvaterElevatorConstants.ARM_LENGTH)) * PIVOTVATER_MANUAL_INCHES_PER_SECOND;
     y += (yAxis/(PivotvaterElevatorConstants.BASE_HEIGHT + PivotvaterElevatorConstants.ARM_LENGTH)) * PIVOTVATER_MANUAL_INCHES_PER_SECOND;
     if (stopped) {
-      // TODO maybe there should be loggers here
       pivot.setControlMode(ControlMode.STOP);
       elevator.setControlMode(ControlMode.STOP);
     } else if (targetState == PivotvaterState.MANUAL) {
@@ -91,8 +90,6 @@ public class PivotvaterController extends SubsystemBase {
       pivot.setPositionTarget(targetState.getPivotTarget());
       elevator.setPositionTarget(targetState.getElevatorTarget());
     }
-
-    // TODO for the love of god fix the override thing above
 
     pivot.periodic();
     elevator.periodic();
