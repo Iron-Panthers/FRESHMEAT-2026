@@ -70,6 +70,8 @@ public class PivotvaterElevatorConstants {
 
   public static final double UPPER_VOLT_LIMIT = 16;
   public static final double LOWER_VOLT_LIMIT = -16;
+  public static final double BASE_HEIGHT = 0; // find actual height
+  public static final double ARM_LENGTH = 49; // check this
   public static final double SUPPLY_CURRENT_LIMIT_AMPS =
       switch (Constants.getRobotType()) {
         case SIM -> 40;

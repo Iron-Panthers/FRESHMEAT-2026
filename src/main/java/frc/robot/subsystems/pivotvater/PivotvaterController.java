@@ -11,6 +11,8 @@ import frc.robot.subsystems.pivotvater.pivotvater_elevator.PivotvaterElevatorCon
 import frc.robot.subsystems.pivotvater.pivotvater_elevator.PivotvaterElevator.PivotvaterElevatorTarget;
 import frc.robot.subsystems.pivotvater.pivotvater_pivot.PivotvaterPivot;
 import frc.robot.subsystems.pivotvater.pivotvater_pivot.PivotvaterPivot.PivotvaterPivotTarget;
+import frc.robot.subsystems.swerve.controllers.translation.PivotvaterTRanslationController;
+
 import org.littletonrobotics.junction.Logger;
 
 public class PivotvaterController extends SubsystemBase {
@@ -21,6 +23,7 @@ public class PivotvaterController extends SubsystemBase {
     LOW(PivotvaterPivotTarget.STOW, PivotvaterElevatorTarget.LOW),
     MID(PivotvaterPivotTarget.STOW, PivotvaterElevatorTarget.CENTER_POINT),
     HIGH(PivotvaterPivotTarget.STOW, PivotvaterElevatorTarget.FULL_EXTEND),
+    MANUAL(null,null), //hope this works 
     ZEROING(PivotvaterPivotTarget.STOW, PivotvaterElevatorTarget.NONE);
 
     private PivotvaterPivotTarget pivotTarget;
@@ -43,12 +46,15 @@ public class PivotvaterController extends SubsystemBase {
 
   private final PivotvaterPivot pivot;
   private final PivotvaterElevator elevator;
+  private final PivotvaterTranslationController pivotvaterTranslationController;
 
   private PivotvaterState targetState = PivotvaterState.IDLE;
   private boolean stopped = false;
 
   private double position;
   private double totalOffset;
+  private double x = 0;
+  private double y = 0;
 
   public PivotvaterController(PivotvaterPivot pivot, PivotvaterElevator elevator) {
     this.pivot = pivot;
@@ -114,6 +120,16 @@ public class PivotvaterController extends SubsystemBase {
         },
         this);
   }
+  public void goToPoint(double x, double y) {
+    double unitLength = Math.sqrt(x*x+y*y);
+    double unitRotations = Math.atan2(y, x);
+    double length = unitLength * (PivotvaterElevatorConstants.BASE_HEIGHT + PivotvaterElevatorConstants.ARM_LENGTH);
+    double rotations = unitRotations/(2*Math.PI);
+    if(length > PivotvaterElevatorConstants.BASE_HEIGHT  && unitLength < 1 && rotations < 0.5 && rotations > 0 ) {
+    elevator.setPositionTargetManual(length, elevator.getSupplyCurrentAmps());
+    pivot.setPositionTargetManual(rotations, pivot.getSupplyCurrentAmps() );
+    }
+  }
 
   // public Command stopZeroingCommand() {
   //   return new InstantCommand(() -> this.endZeroing());
@@ -123,4 +139,17 @@ public class PivotvaterController extends SubsystemBase {
     pivot.endZeroing();
     elevator.endZeroing();
   }
+  public double getY() {
+    return y;
+  }
+  public double getX() {
+    return x;
+  }
+  public void movePoint(double xAxis, double yAxis) {
+    if(targetState != PivotvaterState.MANUAL) {
+      targetState = PivotvaterState.MANUAL;
+
+    }
+  }
+
 }
