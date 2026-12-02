@@ -77,18 +77,13 @@ public class PivotvaterController extends SubsystemBase {
   public void periodic() {
     Logger.recordOutput("Pivotvater/State", targetState);
 
-    setTargetState(PivotvaterState.HIGH);
-
     if (stopped) {
-      // TODO maybe there should be loggers here
       pivot.setControlMode(ControlMode.STOP);
       elevator.setControlMode(ControlMode.STOP);
     } else {
       pivot.setPositionTarget(targetState.getPivotTarget());
       elevator.setPositionTarget(targetState.getElevatorTarget());
     }
-
-    // TODO for the love of god fix the override thing above
 
     pivot.periodic();
     elevator.periodic();
