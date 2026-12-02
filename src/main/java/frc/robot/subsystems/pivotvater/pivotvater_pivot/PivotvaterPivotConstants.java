@@ -29,22 +29,7 @@ public class PivotvaterPivotConstants {
             CAN.at(12, "Pivotvater Back"),
             113.5999984741211,
             InvertedValue.CounterClockwise_Positive,
-            false);
-        case SIM -> new PivotvaterConfig(
-            CAN.at(17, "Pivotvater Front"),
-            CAN.at(10, "Pivotvater Middle"),
-            CAN.at(12, "Pivotvater Back"),
-            113.5999984741211,
-            InvertedValue.CounterClockwise_Positive,
-            false);
-        default -> new PivotvaterConfig(
-            CAN.at(17, "Pivotvater Front"),
-            CAN.at(10, "Pivotvater Middle"),
-            CAN.at(12, "Pivotvater Back"),
-            113.5999984741211,
->>>>>>> 9a83504 (pivotvater pivot constants):src/main/java/frc/robot/subsystems/pivotvater/pivotvater_pivot/PivotvaterPivotConstants.java
-            InvertedValue.CounterClockwise_Positive,
-            false);
+            false); 
       };
 
   // put values
