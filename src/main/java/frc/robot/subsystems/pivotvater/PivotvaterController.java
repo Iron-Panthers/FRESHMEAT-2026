@@ -7,8 +7,8 @@ import edu.wpi.first.wpilibj2.command.WaitCommand;
 import edu.wpi.first.wpilibj2.command.WaitUntilCommand;
 import frc.robot.lib.generic_subsystems.superstructure.GenericSuperstructure.ControlMode;
 import frc.robot.subsystems.pivotvater.pivotvater_elevator.PivotvaterElevator;
-import frc.robot.subsystems.pivotvater.pivotvater_elevator.PivotvaterElevatorConstants;
 import frc.robot.subsystems.pivotvater.pivotvater_elevator.PivotvaterElevator.PivotvaterElevatorTarget;
+import frc.robot.subsystems.pivotvater.pivotvater_elevator.PivotvaterElevatorConstants;
 import frc.robot.subsystems.pivotvater.pivotvater_pivot.PivotvaterPivot;
 import frc.robot.subsystems.pivotvater.pivotvater_pivot.PivotvaterPivot.PivotvaterPivotTarget;
 import frc.robot.subsystems.swerve.controllers.translation.PivotvaterTRanslationController;
@@ -25,6 +25,15 @@ public class PivotvaterController extends SubsystemBase {
     HIGH(PivotvaterPivotTarget.STOW, PivotvaterElevatorTarget.FULL_EXTEND),
     MANUAL(null,null), //hope this works 
     ZEROING(PivotvaterPivotTarget.STOW, PivotvaterElevatorTarget.NONE);
+    ZEROING(PivotvaterPivotTarget.STOW, PivotvaterElevatorTarget.NONE),
+    TEST_45(PivotvaterPivotTarget.TEST_45, PivotvaterElevatorTarget.NONE),
+    TEST_90(PivotvaterPivotTarget.TEST_90, PivotvaterElevatorTarget.NONE),
+    TEST_135(PivotvaterPivotTarget.TEST_135, PivotvaterElevatorTarget.NONE),
+    TEST_180(PivotvaterPivotTarget.TEST_180, PivotvaterElevatorTarget.NONE),
+    TEST_225(PivotvaterPivotTarget.TEST_225, PivotvaterElevatorTarget.NONE),
+    TEST_270(PivotvaterPivotTarget.TEST_270, PivotvaterElevatorTarget.NONE),
+    TEST_315(PivotvaterPivotTarget.TEST_315, PivotvaterElevatorTarget.NONE),
+    TEST_360(PivotvaterPivotTarget.TEST_360, PivotvaterElevatorTarget.NONE);
 
     private PivotvaterPivotTarget pivotTarget;
     private PivotvaterElevatorTarget elevatorTarget;
@@ -56,6 +65,9 @@ public class PivotvaterController extends SubsystemBase {
   private double x = 0;
   private double y = 0;
 
+  private static final double TEST_STEP_TIMEOUT_SECONDS = 3.0;
+  private static final double TEST_STEP_PAUSE_SECONDS = 1.0;
+
   public PivotvaterController(PivotvaterPivot pivot, PivotvaterElevator elevator) {
     this.pivot = pivot;
     this.elevator = elevator;
@@ -80,12 +92,12 @@ public class PivotvaterController extends SubsystemBase {
 
     pivot.periodic();
     elevator.periodic();
+
     position = elevator.getPosition() - totalOffset;
-    totalOffset = pivot.getPosition() * PivotvaterElevatorConstants.ELEVATOR_PIVOT_GEAR_RATIO; 
+    totalOffset = pivot.getPosition() * PivotvaterElevatorConstants.ELEVATOR_PIVOT_GEAR_RATIO;
     position += totalOffset;
     
     elevator.setPositionOffset(position);
-
     Logger.recordOutput("Pivotvater/Reached", reachedTarget());
   }
 
@@ -131,9 +143,35 @@ public class PivotvaterController extends SubsystemBase {
     }
   }
 
-  // public Command stopZeroingCommand() {
-  //   return new InstantCommand(() -> this.endZeroing());
-  // }
+  public Command testCommand() {
+    return testElevatorCommand().andThen(testPivotCommand()).withName("PV cmd");
+  }
+
+  public Command testElevatorCommand() {
+    return testStepCommand(PivotvaterState.HIGH)
+        .andThen(testStepCommand(PivotvaterState.MID))
+        .andThen(testStepCommand(PivotvaterState.STOW))
+        .withName("PVE test");
+  }
+
+  public Command testPivotCommand() {
+    return testStepCommand(PivotvaterState.TEST_45)
+        .andThen(testStepCommand(PivotvaterState.TEST_90))
+        .andThen(testStepCommand(PivotvaterState.TEST_135))
+        .andThen(testStepCommand(PivotvaterState.TEST_180))
+        .andThen(testStepCommand(PivotvaterState.TEST_225))
+        .andThen(testStepCommand(PivotvaterState.TEST_270))
+        .andThen(testStepCommand(PivotvaterState.TEST_315))
+        .andThen(testStepCommand(PivotvaterState.TEST_360))
+        .andThen(testStepCommand(PivotvaterState.STOW))
+        .withName("PPV test");
+  }
+
+  private Command testStepCommand(PivotvaterState state) {
+    return setTargetStateCommand(state)
+        .withTimeout(TEST_STEP_TIMEOUT_SECONDS)
+        .andThen(new WaitCommand(TEST_STEP_PAUSE_SECONDS));
+  }
 
   public void stopZeroing() {
     pivot.endZeroing();
