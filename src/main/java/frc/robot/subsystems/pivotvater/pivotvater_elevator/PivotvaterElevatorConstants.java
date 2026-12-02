@@ -52,6 +52,7 @@ public class PivotvaterElevatorConstants {
       };
 
   public static final double PIVOTVATER_HARD_STOP_ROTATIONS = 13.0;
+  public static final double ELEVATOR_PIVOT_GEAR_RATIO = 0.2989;
 
   public static final double PIVOTVATER_HARD_STOP_METERS =
       PIVOTVATER_HARD_STOP_ROTATIONS * 2.0 * Math.PI * 0.1;

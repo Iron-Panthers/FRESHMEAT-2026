@@ -1,5 +1,6 @@
 package frc.robot.subsystems.pivotvater;
 
+import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
@@ -7,11 +8,12 @@ import edu.wpi.first.wpilibj2.command.WaitCommand;
 import edu.wpi.first.wpilibj2.command.WaitUntilCommand;
 import frc.robot.lib.generic_subsystems.superstructure.GenericSuperstructure.ControlMode;
 import frc.robot.subsystems.pivotvater.pivotvater_elevator.PivotvaterElevator;
+import frc.robot.subsystems.pivotvater.pivotvater_elevator.PivotvaterElevatorConstants;
 import frc.robot.subsystems.pivotvater.pivotvater_elevator.PivotvaterElevator.PivotvaterElevatorTarget;
 import frc.robot.subsystems.pivotvater.pivotvater_elevator.PivotvaterElevatorConstants;
 import frc.robot.subsystems.pivotvater.pivotvater_pivot.PivotvaterPivot;
 import frc.robot.subsystems.pivotvater.pivotvater_pivot.PivotvaterPivot.PivotvaterPivotTarget;
-import frc.robot.subsystems.swerve.controllers.translation.PivotvaterTRanslationController;
+
 
 import org.littletonrobotics.junction.Logger;
 
@@ -24,7 +26,6 @@ public class PivotvaterController extends SubsystemBase {
     MID(PivotvaterPivotTarget.STOW, PivotvaterElevatorTarget.CENTER_POINT),
     HIGH(PivotvaterPivotTarget.STOW, PivotvaterElevatorTarget.FULL_EXTEND),
     MANUAL(null,null), //hope this works 
-    ZEROING(PivotvaterPivotTarget.STOW, PivotvaterElevatorTarget.NONE);
     ZEROING(PivotvaterPivotTarget.STOW, PivotvaterElevatorTarget.NONE),
     TEST_45(PivotvaterPivotTarget.TEST_45, PivotvaterElevatorTarget.NONE),
     TEST_90(PivotvaterPivotTarget.TEST_90, PivotvaterElevatorTarget.NONE),
@@ -54,8 +55,8 @@ public class PivotvaterController extends SubsystemBase {
   }
 
   private final PivotvaterPivot pivot;
-  private final PivotvaterElevator elevator;
-  private final PivotvaterTranslationController pivotvaterTranslationController;
+  private final PivotvaterElevator elevator; 
+  
 
   private PivotvaterState targetState = PivotvaterState.IDLE;
   private boolean stopped = false;
@@ -64,9 +65,9 @@ public class PivotvaterController extends SubsystemBase {
   private double totalOffset;
   private double x = 0;
   private double y = 0;
-
-  private static final double TEST_STEP_TIMEOUT_SECONDS = 3.0;
-  private static final double TEST_STEP_PAUSE_SECONDS = 1.0;
+  private double xAxis;
+  private double yAxis;
+  private final double PIVOTVATER_MANUAL_INCHES_PER_SECOND  = 1;
 
   public PivotvaterController(PivotvaterPivot pivot, PivotvaterElevator elevator) {
     this.pivot = pivot;
@@ -77,12 +78,15 @@ public class PivotvaterController extends SubsystemBase {
   public void periodic() {
     Logger.recordOutput("Pivotvater/State", targetState);
 
-    setTargetState(PivotvaterState.HIGH);
-
+    //setTargetState(PivotvaterState.HIGH); //Why is this here?
+    x += (xAxis/(PivotvaterElevatorConstants.BASE_HEIGHT + PivotvaterElevatorConstants.ARM_LENGTH)) * PIVOTVATER_MANUAL_INCHES_PER_SECOND;
+    y += (yAxis/(PivotvaterElevatorConstants.BASE_HEIGHT + PivotvaterElevatorConstants.ARM_LENGTH)) * PIVOTVATER_MANUAL_INCHES_PER_SECOND;
     if (stopped) {
       // TODO maybe there should be loggers here
       pivot.setControlMode(ControlMode.STOP);
       elevator.setControlMode(ControlMode.STOP);
+    } else if (targetState == PivotvaterState.MANUAL) {
+      goToPoint(x, y);
     } else {
       pivot.setPositionTarget(targetState.getPivotTarget());
       elevator.setPositionTarget(targetState.getElevatorTarget());
@@ -92,12 +96,13 @@ public class PivotvaterController extends SubsystemBase {
 
     pivot.periodic();
     elevator.periodic();
-
+    
     position = elevator.getPosition() - totalOffset;
-    totalOffset = pivot.getPosition() * PivotvaterElevatorConstants.ELEVATOR_PIVOT_GEAR_RATIO;
+    totalOffset = pivot.getPosition() * PivotvaterElevatorConstants.ELEVATOR_PIVOT_GEAR_RATIO; 
     position += totalOffset;
     
     elevator.setPositionOffset(position);
+
     Logger.recordOutput("Pivotvater/Reached", reachedTarget());
   }
 
@@ -168,9 +173,9 @@ public class PivotvaterController extends SubsystemBase {
   }
 
   private Command testStepCommand(PivotvaterState state) {
-    return setTargetStateCommand(state)
-        .withTimeout(TEST_STEP_TIMEOUT_SECONDS)
-        .andThen(new WaitCommand(TEST_STEP_PAUSE_SECONDS));
+    return setTargetStateCommand(state);
+        // .withTimeout(TEST_STEP_TIMEOUT_SECONDS)
+        // .andThen(new WaitCommand(TEST_STEP_PAUSE_SECONDS));
   }
 
   public void stopZeroing() {
@@ -183,11 +188,14 @@ public class PivotvaterController extends SubsystemBase {
   public double getX() {
     return x;
   }
-  public void movePoint(double xAxis, double yAxis) {
+  public void movePointController(double xAxis, double yAxis) {
     if(targetState != PivotvaterState.MANUAL) {
       targetState = PivotvaterState.MANUAL;
-
     }
+    this.xAxis = xAxis;
+    this.yAxis = yAxis;
+    
+
   }
 
 }
