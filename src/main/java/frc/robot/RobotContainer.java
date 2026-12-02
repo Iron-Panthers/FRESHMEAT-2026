@@ -36,6 +36,8 @@ import frc.robot.commands.ShootStatorCommandFactory;
 import frc.robot.commands.VibrateHIDCommand;
 import frc.robot.commands.VisionTuningCommands;
 import frc.robot.commands.WaitUnitlRobotStuckCommand;
+import frc.robot.subsystems.autotuner_bridge.AutotunerBridge;
+import frc.robot.subsystems.autotuner_bridge.AutotunerWebServer;
 import frc.robot.subsystems.can_watchdog.CANWatchdog;
 import frc.robot.subsystems.can_watchdog.CANWatchdogIO;
 import frc.robot.subsystems.elastic_updater.ElasticUpdater;
@@ -128,7 +130,12 @@ public class RobotContainer {
 
   private SwerveDriveSimulation driveSimulation = null;
 
+  // Autotuner (see Autotuner/ at the repo root): no-ops unless
+  // AutotunerBridgeConstants.ENABLED is flipped on for a deliberate tuning session.
+  private final AutotunerBridge autotunerBridge = new AutotunerBridge();
+
   public RobotContainer() {
+    new AutotunerWebServer().start();
 
     if (Constants.getRobotMode() != Mode.REPLAY) {
       switch (Constants.getRobotType()) {

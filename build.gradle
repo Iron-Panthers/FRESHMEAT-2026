@@ -161,6 +161,15 @@ deploy {
                     deleteOldFiles = false // Change to true to delete files on roboRIO that no
                                            // longer exist in deploy directory of this project
                 }
+
+                // Autotuner dashboard static files (see Autotuner/ at the repo root).
+                // Source of truth stays Autotuner/webapp/ — AutotunerWebServer reads it back out
+                // of this same deploy directory at robot boot.
+                autotunerWebappDeploy(getArtifactTypeClass('FileTreeArtifact')) {
+                    files = project.fileTree('Autotuner/webapp')
+                    directory = '/home/lvuser/deploy/autotuner-webapp'
+                    deleteOldFiles = true
+                }
             }
         }
     }
