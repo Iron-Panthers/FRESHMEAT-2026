@@ -22,17 +22,18 @@ public class PivotvaterPivot extends GenericSuperstructure<PivotvaterPivot.Pivot
 
   public enum PivotvaterPivotTarget implements GenericSuperstructure.PositionTarget {
     // put values
-    IDLE(0.1, PivotvaterPivotConstants.SUPPLY_CURRENT_LIMIT_AMPS, Optional.empty()),
-    STOW(0.25, PivotvaterPivotConstants.SUPPLY_CURRENT_LIMIT_AMPS, Optional.of(0.1)),
 
-    TEST_45(0.125, PivotvaterPivotConstants.SUPPLY_CURRENT_LIMIT_AMPS, Optional.of(0.1)),
-    TEST_90(0.25, PivotvaterPivotConstants.SUPPLY_CURRENT_LIMIT_AMPS, Optional.of(0.1)),
-    TEST_135(0.375, PivotvaterPivotConstants.SUPPLY_CURRENT_LIMIT_AMPS, Optional.of(0.1)),
-    TEST_180(0.5, PivotvaterPivotConstants.SUPPLY_CURRENT_LIMIT_AMPS, Optional.of(0.1)),
-    TEST_225(0.625, PivotvaterPivotConstants.SUPPLY_CURRENT_LIMIT_AMPS, Optional.of(0.1)),
-    TEST_270(0.75, PivotvaterPivotConstants.SUPPLY_CURRENT_LIMIT_AMPS, Optional.of(0.1)),
-    TEST_315(0.875, PivotvaterPivotConstants.SUPPLY_CURRENT_LIMIT_AMPS, Optional.of(0.1)),
-    TEST_360(1.0, PivotvaterPivotConstants.SUPPLY_CURRENT_LIMIT_AMPS, Optional.of(0.1));
+    //ailsa told me to replace the values with .empty and maxcrusievelcoity
+    IDLE(0.1, PivotvaterPivotConstants.SUPPLY_CURRENT_LIMIT_AMPS, Optional.empty()),
+    STOW(0.25, PivotvaterPivotConstants.SUPPLY_CURRENT_LIMIT_AMPS, Optional.empty()),
+    TEST_45(0.125, PivotvaterPivotConstants.SUPPLY_CURRENT_LIMIT_AMPS, Optional.of(0.24414)),
+    TEST_90(0.25, PivotvaterPivotConstants.SUPPLY_CURRENT_LIMIT_AMPS, Optional.of(0.24414)),
+    TEST_135(0.375, PivotvaterPivotConstants.SUPPLY_CURRENT_LIMIT_AMPS, Optional.of(0.24414)),
+    TEST_180(0.5, PivotvaterPivotConstants.SUPPLY_CURRENT_LIMIT_AMPS, Optional.of(0.24414)),
+    TEST_225(0.625, PivotvaterPivotConstants.SUPPLY_CURRENT_LIMIT_AMPS, Optional.of(0.24414)),
+    TEST_270(0.75, PivotvaterPivotConstants.SUPPLY_CURRENT_LIMIT_AMPS, Optional.of(0.24414)),
+    TEST_315(0.875, PivotvaterPivotConstants.SUPPLY_CURRENT_LIMIT_AMPS, Optional.of(0.24414)),
+    TEST_360(1.0, PivotvaterPivotConstants.SUPPLY_CURRENT_LIMIT_AMPS, Optional.of(0.24414));
 
     private static final double EPSILON = PivotvaterPivotConstants.POSITION_TARGET_EPSILON;
     private double position;
