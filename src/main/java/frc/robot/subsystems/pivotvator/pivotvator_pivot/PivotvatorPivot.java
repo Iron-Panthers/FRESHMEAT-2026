@@ -24,7 +24,7 @@ public class PivotvatorPivot extends GenericSuperstructure<PivotvatorPivot.Pivot
     // put values
 
     //ailsa told me to replace the values with .empty and maxcrusievelcoity
-    IDLE(0.1, PivotvaterPivotConstants.SUPPLY_CURRENT_LIMIT_AMPS, Optional.empty()),
+    IDLE(0.1, PivotvatorPivotConstants.SUPPLY_CURRENT_LIMIT_AMPS, Optional.empty()),
     STOW(0.25, PivotvaterPivotConstants.SUPPLY_CURRENT_LIMIT_AMPS, Optional.empty()),
     TEST_45(0.125, PivotvaterPivotConstants.SUPPLY_CURRENT_LIMIT_AMPS, Optional.of(0.24414)),
     TEST_90(0.25, PivotvaterPivotConstants.SUPPLY_CURRENT_LIMIT_AMPS, Optional.of(0.24414)),

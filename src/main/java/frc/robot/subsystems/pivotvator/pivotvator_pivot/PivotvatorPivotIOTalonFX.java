@@ -25,13 +25,13 @@ public class PivotvatorPivotIOTalonFX extends GenericSuperstructureIOTalonFX
                     ? MotorAlignmentValue.Opposed
                     : MotorAlignmentValue.Aligned)
             .withAdditionalFollowerMotor(
-                PIVOTVATER_CONFIG.followerMotorID2(),
-                PIVOTVATER_CONFIG.opposeMotor()
+                PIVOTVATOR_PIVOT_CONFIG.followerMotorID2(),
+                PIVOTVATOR_PIVOT_CONFIG.opposeMotor()
                     ? MotorAlignmentValue.Opposed
                     : MotorAlignmentValue.Aligned)
             .withAdditionalFollowerMotor(
-                PIVOTVATER_CONFIG.followerMotorID2(),
-                PIVOTVATER_CONFIG.opposeMotor()
+                PIVOTVATOR_PIVOT_CONFIG.followerMotorID2(),
+                PIVOTVATOR_PIVOT_CONFIG.opposeMotor()
                     ? MotorAlignmentValue.Opposed
                     : MotorAlignmentValue.Aligned));
 

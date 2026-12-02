@@ -9,24 +9,24 @@ import frc.robot.subsystems.can_watchdog.CANWatchdogConstants.CAN;
 public class PivotvatorPivotConstants {
   public static final PivotvatorPivotConfig PIVOTVATOR_PIVOT_CONFIG =
       switch (Constants.getRobotType()) {
-        case COMP -> new PivotvaterConfig(
-            CAN.at(17, "Pivotvater Front"),
-            CAN.at(10, "Pivotvater Middle"),
-            CAN.at(12, "Pivotvater Back"),
+        case COMP -> new PivotvatorPivotConfig(
+            CAN.at(17, "Pivotvator Front"),
+            CAN.at(10, "Pivotvator Middle"),
+            CAN.at(12, "Pivotvator Back"),
             113.5999984741211,
             InvertedValue.CounterClockwise_Positive,
             false);
-        case SIM -> new PivotvaterConfig(
-            CAN.at(17, "Pivotvater Front"),
-            CAN.at(10, "Pivotvater Middle"),
-            CAN.at(12, "Pivotvater Back"),
+        case SIM -> new PivotvatorPivotConfig(
+            CAN.at(17, "Pivotvator Front"),
+            CAN.at(10, "Pivotvator Middle"),
+            CAN.at(12, "Pivotvator Back"),
             113.5999984741211,
             InvertedValue.CounterClockwise_Positive,
             false);
-        default -> new PivotvaterConfig(
-            CAN.at(17, "Pivotvater Front"),
-            CAN.at(10, "Pivotvater Middle"),
-            CAN.at(12, "Pivotvater Back"),
+        default -> new PivotvatorPivotConfig(
+            CAN.at(17, "Pivotvator Front"),
+            CAN.at(10, "Pivotvator Middle"),
+            CAN.at(12, "Pivotvator Back"),
             113.5999984741211,
             InvertedValue.CounterClockwise_Positive,
             false); 

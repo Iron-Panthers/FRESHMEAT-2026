@@ -4,32 +4,33 @@ import com.ctre.phoenix6.signals.GravityTypeValue;
 import com.ctre.phoenix6.signals.InvertedValue;
 import frc.robot.Constants;
 import frc.robot.subsystems.can_watchdog.CANWatchdogConstants.CAN;
+import frc.robot.subsystems.pivotvator.pivotvator_pivot.PivotvatorPivotConstants.PivotvatorConfig;
 
 public class PivotvatorElevatorConstants {
 
   // based on ppiconstants
 
-  public static final PivotvatorElevatorConfig PIVOTVATOR_ELEVATOR_CONFIG =
+  public static final PivotvatorConfig PIVOTVATOR_CONFIG =
       switch (Constants.getRobotType()) {
-        case COMP -> new PivotvaterConfig(
-            CAN.at(0, "Pivotvater Elevator Far"),
-            CAN.at(11, "Pivotvater Elevator Middle"),
-            CAN.at(7, "Pivotvater Elevator Close"),
-            0,
+        case COMP -> new PivotvatorElevatorConfig(
+            CAN.at(0, "Pivotvator Elevator Far"),
+            CAN.at(11, "Pivotvator Elevator Middle"),
+            CAN.at(7, "Pivotvator Elevator Close"),
+            0.0,
             InvertedValue.CounterClockwise_Positive,
             false);
-        case SIM -> new PivotvaterConfig(
-            CAN.at(0, "Pivotvater"),
-            CAN.at(0, "Pivotvater"),
-            CAN.at(0, "Pivotvater"),
-            0,
+        case SIM -> new PivotvatorElevatorConfig(
+            CAN.at(0, "Pivotvator"),
+            CAN.at(11, "Pivotvator"),
+            CAN.at(7, "Pivotvator"),
+            0.0,
             InvertedValue.CounterClockwise_Positive,
             false);
-        default -> new PivotvaterConfig(
-            CAN.at(0, "Pivotvater"),
-            CAN.at(0, "Pivotvater"),
-            CAN.at(0, "Pivotvater"),
-            0,
+        default -> new PivotvatorElevatorConfig(
+            CAN.at(0, "Pivotvator"),
+            CAN.at(11, "Pivotvator"),
+            CAN.at(7, "Pivotvator"),
+            0.0,
             InvertedValue.CounterClockwise_Positive,
             false);
       };
@@ -50,7 +51,7 @@ public class PivotvatorElevatorConstants {
         default -> new MotionMagicConfig(0, 0);
       };
 
-  public static final double PIVOTVATER_HARD_STOP_ROTATIONS = 13.0;
+  public static final double PIVOTVATOR_HARD_STOP_ROTATIONS = 13.0;
   public static final double ELEVATOR_PIVOT_GEAR_RATIO = 0.2989;
 
   public static final double PIVOTVATOR_HARD_STOP_METERS =
@@ -59,11 +60,7 @@ public class PivotvatorElevatorConstants {
   public static final PivotvatorElevatorPhysicalConstants PHYSICAL_CONSTANTS =
       switch (Constants.getRobotType()) {
         case SIM -> new PivotvatorElevatorPhysicalConstants(
-            1,
-            1,
-            1,
-            PIVOTVATOR_HARD_STOP_METERS,
-            false); // TODO: Change constant values! All of them
+            0, 0, 0, PIVOTVATOR_HARD_STOP_METERS, false);
         case COMP -> new PivotvatorElevatorPhysicalConstants(0, 0, 0, 0, false);
         default -> new PivotvatorElevatorPhysicalConstants(0, 0, 0, 0, false);
       };

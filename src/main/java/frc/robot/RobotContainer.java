@@ -142,8 +142,8 @@ public class RobotContainer {
   private ShooterController shooterController;
   private ShootCommand shootCommand;
   private ShootStatorCommandFactory shootCommandFactory;
-  private PivotvaterController pivotvaterController;
-  private Command pivotvaterTestCommand;
+  private PivotvatorController pivotvatorController;
+  private Command pivotvatorTestCommand;
 
   private PivotvatorController pivotvatorController;
   private PivotvatorElevator pivotvatorElevator;
@@ -295,21 +295,21 @@ public class RobotContainer {
             10,
             0.9);
 
-    initPivotvater();
+    initPivotvator();
     nameCommands();
     configureAutos();
     configureBindings();
   }
 
-  private void initPivotvater() {
+  private void initPivotvator() {
     if (Constants.getRobotType() != Constants.RobotType.SIM) {
       return;
     }
-    pivotvaterController =
-        new PivotvaterController(
-            new PivotvaterPivot(new PivotvaterPivotIO() {}),
-            new PivotvaterElevator(new PivotvaterElevatorIO() {}));
-    pivotvaterTestCommand = pivotvaterController.testCommand();
+    pivotvatorController =
+        new PivotvatorController(
+            new PivotvatorPivot(new PivotvatorPivotIO() {}),
+            new PivotvatorElevator(new PivotvatorElevatorIO() {}));
+    pivotvatorTestCommand = pivotvatorController.testCommand();
   }
 
   public void containerMatchStarting() {
@@ -604,9 +604,9 @@ public class RobotContainer {
             new WaitCommand(5.0))
         .schedule();
 
-    if (pivotvaterTestCommand != null) {
-      pivotvaterController.setStopped(false);
-      CommandScheduler.getInstance().schedule(pivotvaterTestCommand);
+    if (pivotvatorTestCommand != null) {
+      pivotvatorController.setStopped(false);
+      CommandScheduler.getInstance().schedule(pivotvatorTestCommand);
     }
 
     testModeStartTime = edu.wpi.first.wpilibj.Timer.getFPGATimestamp();
@@ -647,9 +647,9 @@ public class RobotContainer {
   }
 
   public void testExit() {
-    if (pivotvaterController != null) {
-      pivotvaterTestCommand.cancel();
-      pivotvaterController.setStopped(true);
+    if (pivotvatorController != null) {
+      pivotvatorTestCommand.cancel();
+      pivotvatorController.setStopped(true);
     }
     shooterController.setTargetState(ShooterState.IDLE);
     intakeController.setTargetState(IntakeState.IDLE);

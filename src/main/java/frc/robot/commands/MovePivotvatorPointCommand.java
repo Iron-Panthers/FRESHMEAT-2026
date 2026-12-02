@@ -10,7 +10,7 @@ import edu.wpi.first.wpilibj2.command.WaitUntilCommand;
 import frc.robot.subsystems.elastic_updater.ElasticUpdater;
 import frc.robot.subsystems.intake.IntakeController;
 import frc.robot.subsystems.intake.IntakeController.IntakeState;
-import frc.robot.subsystems.pivotvater.PivotvaterController;
+import frc.robot.subsystems.pivotvator.PivotvatorController;
 import frc.robot.subsystems.shooter.ShooterController;
 import frc.robot.subsystems.shooter.ShooterController.ShooterState;
 import java.util.function.Supplier;
@@ -22,18 +22,18 @@ import java.util.function.Supplier;
  * <p>Use {@link #whileHeld()} for the whileTrue binding and {@link #onRelease()} for the onFalse
  * binding.
  */
-public class MovePivotvaterPointCommand extends Command{
+public class MovePivotvatorPointCommand extends Command{
   
-  private final PivotvaterController pivotvater;
+  private final PivotvatorController pivotvator;
   private double x;
   private double y;
   
   
   
 
-  public MovePivotvaterPointCommand(
-      PivotvaterController pivotvater) {
-      this.pivotvater = pivotvater;
+  public MovePivotvatorPointCommand(
+      PivotvatorController pivotvator) {
+      this.pivotvator = pivotvator;
     
   }
 
@@ -44,9 +44,9 @@ public class MovePivotvaterPointCommand extends Command{
   }
   @Override
   public void execute() {
-    x = pivotvater.getX();
-    y = pivotvater.getY();
-    pivotvater.goToPoint(x, y);
+    x = pivotvator.getX();
+    y = pivotvator.getY();
+    pivotvator.goToPoint(x, y);
   }
   
 
