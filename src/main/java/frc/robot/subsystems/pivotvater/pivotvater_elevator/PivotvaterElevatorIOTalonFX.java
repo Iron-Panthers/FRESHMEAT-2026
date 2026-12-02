@@ -28,6 +28,11 @@ public class PivotvaterElevatorIOTalonFX extends GenericSuperstructureIOTalonFX
                 PIVOTVATER_CONFIG.followerMotorID2(),
                 PIVOTVATER_CONFIG.opposeMotor()
                     ? MotorAlignmentValue.Opposed
+                    : MotorAlignmentValue.Aligned)
+            .withAdditionalFollowerMotor(
+                PIVOTVATER_CONFIG.followerMotorID2(),
+                PIVOTVATER_CONFIG.opposeMotor()
+                    ? MotorAlignmentValue.Opposed
                     : MotorAlignmentValue.Aligned));
 
     setSlot0(
