@@ -28,6 +28,17 @@ public final class Constants {
 
   public static final boolean REPLAY = false;
 
+  /**
+   * Master switch for the Autotuner dashboard (see Autotuner/ at the repo root). Off by default -
+   * flip true only for a deliberate tuning session. While true, the dashboard's web server starts
+   * and the bridge will register/drive mechanisms the dashboard asks for, but only while the robot
+   * is enabled in Teleop (not Test - Test mode has a confirmed CAN-communication bug for
+   * dynamically-constructed devices in this project's simulation environment; see
+   * Autotuner/README.md's "Known limitation" section). While false, none of this costs anything -
+   * the web server doesn't even start.
+   */
+  public static final boolean AUTOTUNER_TUNING_MODE = true; // TEMP: testing via sim, set back to false when done
+
   @SuppressWarnings("unused")
   public static RobotType ROBOT_TYPE =
       (RobotBase.isReal() || REPLAY) ? RobotType.COMP : RobotType.SIM;

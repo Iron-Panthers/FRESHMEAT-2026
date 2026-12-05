@@ -10,27 +10,29 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 /**
- * Hosts the Autotuner dashboard (Autotuner/webapp/ at the repo root) from the robot program
- * itself, the same way PhotonVision/Limelight serve their own UI. The webapp's source of truth
- * stays Autotuner/webapp/ — the files here are deployed read-only to
- * {@code /home/lvuser/deploy/autotuner-webapp} by the {@code autotunerWebappDeploy} artifact in
- * build.gradle.
+ * Hosts the Autotuner dashboard from the robot program itself, the same way PhotonVision/Limelight
+ * serve their own UI. Source of truth for the files is {@code src/main/deploy/autotuner-webapp}
+ * - the standard GradleRIO deploy directory, so the same static-file-deploy mechanism every other
+ * deploy-time file in this project already uses ships it to the roboRIO automatically, and
+ * {@link Filesystem#getDeployDirectory()} resolves correctly on both real hardware
+ * ({@code /home/lvuser/deploy}) and in simulation (that same path on disk, no copy step needed)
+ * with no branching required here.
  *
- * <p>Only starts if {@link AutotunerBridgeConstants#ENABLED} is true, so it costs nothing when
- * Autotuner isn't in use.
+ * <p>Only starts if {@link frc.robot.Constants#AUTOTUNER_TUNING_MODE} is true, so it costs
+ * nothing when Autotuner isn't in use.
  */
 public final class AutotunerWebServer {
   private static final int PORT = 5802;
   private HttpServer server;
 
   public void start() {
-    if (!AutotunerBridgeConstants.ENABLED) {
+    if (!frc.robot.Constants.AUTOTUNER_TUNING_MODE) {
       return;
     }
     Path root = Filesystem.getDeployDirectory().toPath().resolve("autotuner-webapp");
     if (!Files.isDirectory(root)) {
       System.err.println(
-          "[Autotuner] " + root + " not found — did the autotunerWebappDeploy artifact run?");
+          "[Autotuner] " + root.toAbsolutePath() + " not found - check the deploy directory.");
       return;
     }
     try {

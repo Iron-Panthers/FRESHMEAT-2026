@@ -130,8 +130,9 @@ public class RobotContainer {
 
   private SwerveDriveSimulation driveSimulation = null;
 
-  // Autotuner (see Autotuner/ at the repo root): no-ops unless
-  // AutotunerBridgeConstants.ENABLED is flipped on for a deliberate tuning session.
+  // Autotuner (see Autotuner/ at the repo root): no-ops, and the dashboard web server doesn't
+  // even start, unless Constants.AUTOTUNER_TUNING_MODE is flipped on for a deliberate tuning
+  // session - then it's active while the robot is enabled in Teleop.
   private final AutotunerBridge autotunerBridge = new AutotunerBridge();
 
   public RobotContainer() {

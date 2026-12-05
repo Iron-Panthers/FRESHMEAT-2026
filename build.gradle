@@ -154,21 +154,15 @@ deploy {
                 frcJava(getArtifactTypeClass('FRCJavaArtifact')) {
                 }
 
-                // Static files artifact
+                // Static files artifact - also covers the Autotuner dashboard (see Autotuner/ at
+                // the repo root for its docs), which lives at src/main/deploy/autotuner-webapp/
+                // and is read back out of this same deploy directory at robot boot by
+                // AutotunerWebServer.
                 frcStaticFileDeploy(getArtifactTypeClass('FileTreeArtifact')) {
                     files = project.fileTree('src/main/deploy')
                     directory = '/home/lvuser/deploy'
                     deleteOldFiles = false // Change to true to delete files on roboRIO that no
                                            // longer exist in deploy directory of this project
-                }
-
-                // Autotuner dashboard static files (see Autotuner/ at the repo root).
-                // Source of truth stays Autotuner/webapp/ — AutotunerWebServer reads it back out
-                // of this same deploy directory at robot boot.
-                autotunerWebappDeploy(getArtifactTypeClass('FileTreeArtifact')) {
-                    files = project.fileTree('Autotuner/webapp')
-                    directory = '/home/lvuser/deploy/autotuner-webapp'
-                    deleteOldFiles = true
                 }
             }
         }
@@ -303,5 +297,9 @@ wpi.java.configureTestTasks(test)
 // Configure string concat to always inline compile
 tasks.withType(JavaCompile) {
     options.compilerArgs.add '-XDstringConcat=inline'
+    // Without this, javac falls back to the platform default encoding (windows-1252 on
+    // Windows), which chokes on non-ASCII characters in source files (e.g. box-drawing/Greek
+    // letters in comments) and can abort annotation processing for the whole compilation unit.
+    options.encoding = 'UTF-8'
 }
 

@@ -21,7 +21,12 @@ public final class AutotunerServer {
 
   public static void main(String[] args) throws IOException {
     Path root = Path.of(args.length > 0 ? args[0] : "webapp").toAbsolutePath().normalize();
-    int port = args.length > 1 ? Integer.parseInt(args[1]) : 8080;
+    // 5800-5810 (TCP/UDP) is the FRC Game Manual's "Team Use" port range — same block
+    // PhotonVision/Limelight host their dashboards in. 5810 is NT4 and 5802 is where
+    // AutotunerWebServer hosts this same page from the robot itself, so default here to
+    // something else in-range for consistency; harmless to override since this script never
+    // crosses the field network anyway (it only serves to your own browser).
+    int port = args.length > 1 ? Integer.parseInt(args[1]) : 5800;
 
     if (!Files.isDirectory(root)) {
       System.err.println("Webapp directory not found: " + root);

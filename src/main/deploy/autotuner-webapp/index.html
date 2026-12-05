@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Autotuner</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <div class="brand"><span class="dot"></span><h1>Autotuner</h1></div>
+  <div id="connectionBar">
+    <span id="connStatus" class="status disconnected">disconnected</span>
+    <span id="simBadge" class="status sim" hidden>SIM</span>
+    <label class="estopWrap"><input type="checkbox" id="estopBtn" /> E-STOP</label>
+  </div>
+</header>
+
+<main>
+  <aside id="sidebar">
+    <div id="stepList"></div>
+    <div id="telemetryCard" class="card compact">
+      <h3>Telemetry</h3>
+      <div class="telemetryGrid">
+        <div><span>Pos</span><b id="tPos">—</b></div>
+        <div><span>Vel</span><b id="tVel">—</b></div>
+        <div><span>Accel</span><b id="tAccel">—</b></div>
+        <div><span>Volts</span><b id="tVolts">—</b></div>
+        <div><span>Current</span><b id="tCurrent">—</b></div>
+        <div><span>Raw</span><b id="tRaw">—</b></div>
+      </div>
+      <p class="hint" id="registeredHint">Not registered yet.</p>
+      <p class="hint" id="setupErrorHint" hidden></p>
+      <div id="simPositionBox" hidden>
+        <label>Sim position (rotations)<input type="number" step="any" id="simPositionInput" /></label>
+        <button class="secondary" id="simPositionSet">Set</button>
+      </div>
+    </div>
+    <div id="configSummaryCard" class="card compact">
+      <h3>Config so far</h3>
+      <div id="configSummaryBody"></div>
+    </div>
+  </aside>
+
+  <section id="stepPanel">
+    <div id="stepBody" class="card focus"></div>
+    <div id="graphPanel" class="card">
+      <div class="graphHeader">
+        <h3 id="graphTitle">Telemetry over time</h3>
+        <div class="graphLegend">
+          <label class="legendItem"><input type="checkbox" id="plotToggle_pos" /><span class="swatch" style="background:#e8384f"></span>Position (rot)</label>
+          <label class="legendItem"><input type="checkbox" id="plotToggle_vel" /><span class="swatch" style="background:#3b82f6"></span>Velocity (rot/s)</label>
+          <label class="legendItem"><input type="checkbox" id="plotToggle_volts" /><span class="swatch" style="background:#3ecf7a"></span>Applied volts (V)</label>
+          <button class="secondary" id="graphResetZoom" hidden>Reset zoom</button>
+        </div>
+      </div>
+      <p class="hint">Drag to zoom into a time range, scroll to zoom in/out, double-click to reset.</p>
+      <canvas id="plot" width="900" height="200"></canvas>
+    </div>
+  </section>
+</main>
+
+<script src="nt4.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

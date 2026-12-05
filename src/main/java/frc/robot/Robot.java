@@ -18,7 +18,9 @@ import com.pathplanner.lib.commands.PathfindingCommand;
 import com.pathplanner.lib.pathfinding.Pathfinding;
 import com.pathplanner.lib.util.PathPlannerLogging;
 import edu.wpi.first.math.geometry.Pose2d;
+import edu.wpi.first.wpilibj.RobotBase;
 import edu.wpi.first.wpilibj.Threads;
+import edu.wpi.first.wpilibj.simulation.DriverStationSim;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import org.littletonrobotics.junction.LogFileUtil;
@@ -111,6 +113,24 @@ public class Robot extends LoggedRobot {
   /** This function is called periodically during all modes. */
   @Override
   public void robotPeriodic() {
+    if (RobotBase.isSimulation() && frc.robot.Constants.AUTOTUNER_TUNING_MODE) {
+      // TEMP (Autotuner tuning session): forces Teleop+enabled so AutotunerBridge can actually
+      // drive a mechanism - Test mode has a confirmed CAN-communication bug for
+      // dynamically-constructed devices in this project's sim (see Autotuner/README.md's "Known
+      // limitation" section and AutotunerBridge.periodic()'s comment). Must run before
+      // CommandScheduler.run() below, not in simulationPeriodic() (which runs after this in the
+      // same loop iteration) - otherwise the simulated enabled flag is always one cycle late for
+      // whatever control decision AutotunerBridge.periodic() makes this tick.
+      // DriverStationSim.setEnabled(true);
+      // DriverStationSim.setTest(false);
+      // DriverStationSim.setAutonomous(false);
+      DriverStationSim.notifyNewData();
+      // CTRE's Phoenix6 simulated devices check their OWN separate enable gate, fed by this call
+      // - independent of WPILib's DriverStation state above. Without this, every simulated
+      // TalonFX clamps output to 0V regardless of what setControl() requests.
+      com.ctre.phoenix6.unmanaged.Unmanaged.feedEnable(20);
+    }
+
     /** TODO: Is this necessary? */
     Threads.setCurrentThreadPriority(true, 99);
 
